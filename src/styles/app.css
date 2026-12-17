@@ -1,0 +1,1425 @@
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --yellow: #ffd600;
+  --red: #ff0000;
+  --magenta: #c801ff;
+  --purple-1: #5924a2;
+  --purple-2: #512095;
+  --dark-purple-1: #2c1251;
+  --dark-purple-2: #240f44;
+  --card-purple: #2d1159;
+  --navy-1: #18356b;
+  --navy-2: #142c5c;
+  --navy-row: #0c1a35;
+  --row-dark: #211f2e;
+  --admin-bg-1: #2b2c40;
+  --admin-bg-2: #252638;
+  --admin-tile: #12121c;
+  --border-input: #9e9e9e;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+}
+
+/* =========================================================================
+   DIAGONAL STRIPED BACKGROUNDS (Exact mockup gradients)
+   ========================================================================= */
+.bg-purple-stripes {
+  background-color: var(--purple-1);
+  background-image: repeating-linear-gradient(
+    -58deg,
+    var(--purple-1) 0px,
+    var(--purple-1) 95px,
+    var(--purple-2) 95px,
+    var(--purple-2) 190px
+  );
+}
+
+.bg-dark-purple-stripes {
+  background-color: var(--dark-purple-1);
+  background-image: repeating-linear-gradient(
+    -58deg,
+    var(--dark-purple-1) 0px,
+    var(--dark-purple-1) 95px,
+    var(--dark-purple-2) 95px,
+    var(--dark-purple-2) 190px
+  );
+}
+
+.bg-navy-stripes {
+  background-color: var(--navy-1);
+  background-image: repeating-linear-gradient(
+    -58deg,
+    var(--navy-1) 0px,
+    var(--navy-1) 95px,
+    var(--navy-2) 95px,
+    var(--navy-2) 190px
+  );
+}
+
+.bg-admin-stripes {
+  background-color: var(--admin-bg-1);
+  background-image: repeating-linear-gradient(
+    -58deg,
+    var(--admin-bg-1) 0px,
+    var(--admin-bg-1) 95px,
+    var(--admin-bg-2) 95px,
+    var(--admin-bg-2) 190px
+  );
+}
+
+/* =========================================================================
+   TOP HEADER & DROPDOWN MENU
+   ========================================================================= */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--black);
+  padding-top: var(--safe-top);
+}
+
+.header-bar {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-btn:active {
+  opacity: 0.7;
+}
+
+/* Desktop navigation (Desktop-13 / Desktop-14) */
+.desktop-nav {
+  display: none;
+  width: 100%;
+  height: 54px;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.desktop-nav-left,
+.desktop-nav-right {
+  display: flex;
+  align-items: stretch;
+}
+
+.desktop-nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  font-style: italic;
+  padding: 0 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.desktop-nav-btn:hover,
+.desktop-nav-btn.active {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.desktop-nav-sep {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.55);
+  align-self: center;
+}
+
+/* Mobile dropdown menu (Mobile-13) */
+.mobile-menu-dropdown {
+  background: var(--black);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #222;
+}
+
+.mobile-menu-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 700;
+  font-style: italic;
+  padding: 13px 0;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.mobile-menu-item.active,
+.mobile-menu-item:active {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.mobile-menu-divider {
+  width: 56%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+@media (min-width: 768px) {
+  .header-bar.mobile-only {
+    display: none;
+  }
+  .desktop-nav {
+    display: flex;
+  }
+  .mobile-menu-dropdown {
+    display: none;
+  }
+}
+
+/* =========================================================================
+   NEON MAGENTA DIVIDER
+   ========================================================================= */
+.magenta-bar {
+  width: 100%;
+  height: 7px;
+  background: var(--magenta);
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   HOME SCREEN (AL stats)
+   ========================================================================= */
+.home-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-top-section {
+  padding: 22px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-hero {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-title {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+}
+
+.home-subtitle {
+  margin: 10px 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.white-cta-btn {
+  width: 100%;
+  max-width: 320px;
+  height: 58px;
+  background: var(--white);
+  color: var(--black);
+  border: none;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, opacity 0.1s;
+}
+
+.white-cta-btn:active {
+  transform: scale(0.985);
+  opacity: 0.92;
+}
+
+.section-heading {
+  margin: 28px 0 18px;
+  font-size: 32px;
+  font-weight: 900;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Top 3 cars — Mobile stacked layout (Mobile-14) */
+.top-cars-list {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.top-car-card {
+  background: rgba(28, 7, 66, 0.72);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 12px 36px;
+  min-height: 92px;
+}
+
+.top-car-rank {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 21px;
+  font-weight: 900;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-car-desktop-name {
+  display: none;
+}
+
+.top-car-img {
+  height: 64px;
+  max-width: 160px;
+  object-fit: contain;
+  margin-left: 8px;
+}
+
+.top-car-stats {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.top-car-pct {
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.top-car-count {
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.top-car-stat-label {
+  display: none;
+}
+
+/* Desktop adaptation for Home (Desktop-13 / Desktop-14) */
+@media (min-width: 768px) {
+  .home-hero {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+  .home-title {
+    font-size: 64px;
+  }
+  .home-subtitle {
+    margin: 6px 0 0;
+  }
+  .home-hero .white-cta-btn {
+    max-width: 260px;
+  }
+  .top-cars-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .top-car-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 14px 16px;
+    min-height: 215px;
+  }
+  .top-car-desktop-name {
+    display: block;
+    text-align: right;
+    padding-left: 36px;
+    min-height: 46px;
+  }
+  .top-car-make-label {
+    font-size: 12px;
+    font-weight: 500;
+    font-style: italic;
+    opacity: 0.9;
+  }
+  .top-car-model-label {
+    font-size: 13px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.2;
+  }
+  .top-car-img {
+    height: 82px;
+    max-width: 100%;
+    margin: 10px auto 14px;
+  }
+  .top-car-stats {
+    gap: 6px;
+  }
+  .top-car-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .top-car-stat-label {
+    display: inline;
+    font-size: 11px;
+    font-weight: 700;
+    font-style: italic;
+    opacity: 0.9;
+  }
+  .top-car-pct,
+  .top-car-count {
+    font-size: 13px;
+  }
+}
+
+/* Home lower section: Last games */
+.home-bottom-section {
+  padding: 20px 14px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.last-games-box {
+  width: 100%;
+  max-width: 720px;
+  background: var(--black);
+  margin-bottom: 26px;
+}
+
+.last-games-list {
+  padding: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.last-game-row {
+  background: var(--row-dark);
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  align-items: center;
+  padding: 10px 14px 10px 10px;
+  position: relative;
+  min-height: 70px;
+}
+
+.race-place-badge {
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  font-size: 16px;
+  font-weight: 900;
+  font-style: italic;
+  z-index: 2;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.last-game-car-img {
+  width: 96px;
+  height: 46px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.last-game-track {
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 8px;
+  line-height: 1.25;
+}
+
+.last-game-time {
+  font-size: 27px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.5px;
+}
+
+/* White bottom strip with "I'm an admin!" */
+.admin-footer-strip {
+  width: 100%;
+  background: var(--white);
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: var(--safe-bottom);
+}
+
+.admin-entry-btn {
+  background: transparent;
+  border: none;
+  color: var(--black);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  font-style: italic;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.admin-entry-btn:hover,
+.admin-entry-btn:active {
+  background: #9e9e9e;
+}
+
+/* =========================================================================
+   PAGE HEADERS (Leaderboard, Your cars, Your races)
+   ========================================================================= */
+.page-banner {
+  padding: 26px 16px 26px;
+  text-align: center;
+}
+
+.page-banner-title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.3px;
+}
+
+/* =========================================================================
+   LEADERBOARD SCREEN (Mobile-10, Mobile-11, Mobile-12)
+   ========================================================================= */
+.leaderboard-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+}
+
+.leaderboard-body {
+  flex: 1;
+  background: var(--black);
+  padding: 16px 8px 24px;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* 3-column grid with thin white inner dividers (exact Mobile-12 & Mobile-11) */
+.lb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lb-grid-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px 18px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: inherit;
+  min-height: 138px;
+}
+
+.lb-grid-cell:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Short horizontal bottom line under every cell */
+.lb-grid-cell::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* Vertical right divider on columns 1 and 2 (and non-last items) */
+.lb-grid-cell:not(:nth-child(3n))::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.lb-loc-img {
+  width: 92px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.lb-loc-fallback {
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  text-align: center;
+  border: 2px solid var(--white);
+  padding: 14px 8px;
+  width: 92px;
+}
+
+.lb-track-img {
+  width: 96px;
+  height: 62px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.lb-track-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.lb-goback-arrow {
+  margin-bottom: 8px;
+}
+
+/* Leaderboard Results Rows (Mobile-10) */
+.lb-results-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 12px;
+}
+
+.lb-back-chip {
+  background: #1c1a29;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  font-style: italic;
+  padding: 7px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.lb-context-label {
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+  color: #ccc;
+  text-transform: uppercase;
+}
+
+.lb-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lb-result-row {
+  background: var(--row-dark);
+  display: grid;
+  grid-template-columns: 98px 1.25fr 0.9fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 12px 8px;
+  min-height: 76px;
+}
+
+.lb-result-car-img {
+  width: 94px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.lb-result-car-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lb-result-make {
+  font-size: 12px;
+  font-weight: 400;
+  font-style: italic;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+.lb-result-model {
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.lb-result-track {
+  font-size: 12px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.lb-result-time-col {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.lb-avg-label {
+  font-size: 9px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.3px;
+  opacity: 0.85;
+}
+
+.lb-avg-val {
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.leaderboard-footer-band {
+  height: 64px;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   SWIPEABLE ROW (Your cars & Your races — exact Mobile-5 & Mobile-8)
+   ========================================================================= */
+.swipe-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.swipe-action-left,
+.swipe-action-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.swipe-action-left {
+  left: 0;
+  background: var(--white);
+  color: var(--black);
+}
+
+.swipe-action-right {
+  right: 0;
+  background: var(--red);
+  color: var(--white);
+}
+
+.swipe-foreground {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.swipe-foreground.dragging {
+  transition: none;
+}
+
+/* =========================================================================
+   YOUR CARS SCREEN (Mobile-7, Mobile-8, Mobile-9)
+   ========================================================================= */
+.cars-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(20px + var(--safe-bottom));
+}
+
+.cars-table-header {
+  background: var(--row-dark);
+  display: grid;
+  grid-template-columns: 1.05fr 0.72fr 0.72fr 1.45fr;
+  align-items: center;
+  height: 46px;
+  margin-bottom: 14px;
+}
+
+.cars-th {
+  font-size: 13px;
+  font-weight: 500;
+  font-style: italic;
+  text-align: center;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.cars-th:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -6px;
+  bottom: -6px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.cars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.car-row-content {
+  background: var(--navy-row);
+  display: grid;
+  grid-template-columns: 1.05fr 0.72fr 0.72fr 1.45fr;
+  align-items: center;
+  min-height: 92px;
+  padding: 10px 8px;
+}
+
+.car-row-img {
+  width: 96px;
+  height: 52px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.car-row-class,
+.car-row-stage {
+  font-size: 34px;
+  font-weight: 900;
+  font-style: italic;
+  text-align: center;
+}
+
+.car-row-stats {
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.cars-add-band {
+  background: var(--navy-row);
+  margin-top: 14px;
+  padding: 24px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle-plus-btn {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s;
+}
+
+.circle-plus-btn:active {
+  transform: scale(0.92);
+}
+
+/* =========================================================================
+   YOUR RACES SCREEN (Mobile-4, Mobile-5, Mobile-6)
+   ========================================================================= */
+.races-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+}
+
+.races-body {
+  flex: 1;
+  background: var(--black);
+  padding: 14px 0 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.races-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.race-row-content {
+  background: var(--row-dark);
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  align-items: center;
+  min-height: 76px;
+  padding: 10px 14px 10px 10px;
+  position: relative;
+}
+
+.race-row-car-img {
+  width: 96px;
+  height: 48px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.race-row-loc-track {
+  text-align: center;
+  padding: 0 6px;
+}
+
+.race-row-loc {
+  font-size: 11.5px;
+  font-weight: 400;
+  font-style: italic;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+.race-row-track {
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.race-row-time {
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.3px;
+}
+
+.races-add-area {
+  padding: 30px 0 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.swipe-hint {
+  text-align: center;
+  font-size: 11px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.52);
+  padding: 10px 12px 4px;
+}
+
+/* =========================================================================
+   MODALS (New car Mobile-7, New race Mobile-4, Admin Modal Mobile-1)
+   ========================================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 390px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--navy-1);
+  position: relative;
+  padding: 26px 22px 26px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+}
+
+.modal-card.admin-modal {
+  background: var(--admin-bg-1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  background: var(--red);
+  border: none;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modal-title {
+  margin: 0 0 24px;
+  font-size: 32px;
+  font-weight: 900;
+  font-style: italic;
+  text-align: center;
+  padding: 0 36px;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-row.narrow-input {
+  grid-template-columns: 1fr 124px;
+}
+
+.form-row-inline {
+  display: grid;
+  grid-template-columns: auto 1fr auto 74px;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-label {
+  font-size: 19px;
+  font-weight: 400;
+  font-style: italic;
+  text-align: right;
+  color: var(--white);
+}
+
+.form-row.left-label .form-label,
+.form-row-inline .form-label {
+  text-align: left;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  height: 34px;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--border-input);
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+  border-radius: 0;
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--yellow);
+}
+
+.confirm-btn {
+  display: block;
+  width: 68%;
+  height: 52px;
+  margin: 24px auto 0;
+  background: var(--yellow);
+  color: var(--black);
+  border: none;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.confirm-btn:active {
+  opacity: 0.88;
+}
+
+.form-error {
+  margin-top: 12px;
+  background: rgba(255, 0, 0, 0.22);
+  border: 1px solid #ff5252;
+  color: #ffd7d7;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =========================================================================
+   ADMIN SCREEN (Mobile, Mobile-1, Mobile-2, Mobile-3 + All 6 Tables)
+   ========================================================================= */
+.admin-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(24px + var(--safe-bottom));
+}
+
+.admin-tabs-bar {
+  display: flex;
+  overflow-x: auto;
+  background: #141420;
+  border-bottom: 2px solid #3c3e58;
+  scrollbar-width: none;
+}
+
+.admin-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-tab-btn {
+  flex: 0 0 auto;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  padding: 13px 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-tab-btn.active {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.admin-grid-wrap {
+  padding: 18px 14px;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.admin-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .admin-tile-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.admin-tile {
+  position: relative;
+  background: var(--admin-tile);
+  aspect-ratio: 1 / 0.88;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 10px;
+  cursor: pointer;
+  border: 5px solid transparent;
+  transition: border-color 0.12s;
+}
+
+.admin-tile.selected {
+  border-color: var(--white);
+}
+
+.admin-tile-corner-edit,
+.admin-tile-corner-del {
+  position: absolute;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--white);
+  color: var(--black);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.admin-tile-corner-edit {
+  left: 0;
+}
+
+.admin-tile-corner-del {
+  right: 0;
+}
+
+.admin-tile-img {
+  max-width: 72%;
+  max-height: 58%;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.admin-tile-name {
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.admin-tile-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-style: italic;
+  color: #b7b9d6;
+  text-align: center;
+}
+
+/* Admin dashed upload box (exact Mobile-1) */
+.upload-box {
+  width: 178px;
+  height: 178px;
+  margin: 18px auto 22px;
+  border: 5px dashed var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.upload-box-preview {
+  max-width: 86%;
+  max-height: 86%;
+  object-fit: contain;
+}
+
+.upload-box-caption {
+  position: absolute;
+  bottom: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-style: italic;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 2px 6px;
+}
+
+.admin-single-input {
+  width: 80%;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Admin table list cards (for Configs & Races) */
+.admin-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-list-card {
+  position: relative;
+  background: var(--admin-tile);
+  padding: 14px 14px;
+  border: 4px solid transparent;
+  cursor: pointer;
+}
+
+.admin-list-card.selected {
+  border-color: var(--white);
+  padding-top: 46px;
+}
+
+.admin-list-add-bar {
+  background: var(--admin-tile);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  border: none;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+/* Backup / DB panel */
+.db-tools-card {
+  background: var(--admin-tile);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.db-counts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.db-count-pill {
+  background: #1d1e2e;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.db-action-btn {
+  background: var(--white);
+  color: var(--black);
+  border: none;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: center;
+}
+
+.db-action-btn.danger {
+  background: var(--red);
+  color: var(--white);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 18px;
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Toast Notification */
+.toast-banner {
+  position: fixed;
+  bottom: calc(18px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: #141420;
+  border: 2px solid var(--yellow);
+  color: var(--white);
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  z-index: 300;
+  max-width: 92vw;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+}
